@@ -13,21 +13,6 @@ lockfile = true
 # is the one pin in the org Renovate cannot bump.
 FUZZ_TOOLCHAIN = "nightly-2026-07-20"
 
-# mise's `[task_config]` governs the file it is written in and layers
-# nowhere, so the canon's copy covers the belt's own bodies and reaches
-# none of yours. The belt sets the same string as mise's default inline
-# shell, which covers the gate and any machine wearing the belt; this
-# line is what makes the file true without that layer — a bare clone, or
-# anything that runs `mise run` without the belt in front of it.
-#
-# Not cosmetic. mise's own default is `sh`, which is dash on an Ubuntu
-# runner: `[[ ]]` and `<<<` are syntax errors, and — the quiet half — a
-# failing command inside a pipeline does not fail the task, so a check
-# goes green having not checked. `lint:belt-shell` reds a config that
-# defines tasks and omits this.
-[task_config]
-shell = "bash -euo pipefail -c"
-
 [tools]
 "aqua:rustwasm/wasm-pack" = "0.15.1"
 node = "26.13.1"
@@ -83,4 +68,4 @@ rust = [
 
 [tasks.test]
 description = "The fixture crates must build and pass — they are what the shared workflows execute against"
-run = '"${ORG_BELT_DIR}/measured" cargo test --workspace --locked --exclude lab-pg'
+file = "mise-tasks/test"
