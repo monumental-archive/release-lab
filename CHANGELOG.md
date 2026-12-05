@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 over the lab crates' public APIs (this is a test bed; the promise is nominal).
 
+## [0.29.1](https://github.com/monumental-archive/release-lab/compare/v0.29.0...v0.29.1) - 2026-12-05
+
+### Fixed
+
+- lock file maintenance ([#413](https://github.com/monumental-archive/release-lab/pull/413))
+
+### Dependencies
+
+- update ossf/scorecard-action to v2.6.0 ([#407](https://github.com/monumental-archive/release-lab/pull/407))
+- update github/codeql-action to v4.39.4 ([#410](https://github.com/monumental-archive/release-lab/pull/410))
+- update github/codeql-action to v4.39.5 ([#415](https://github.com/monumental-archive/release-lab/pull/415))
+- update cargo-auditable to v0.7.8 ([#417](https://github.com/monumental-archive/release-lab/pull/417))
+- update rust to 1.100.1 ([#419](https://github.com/monumental-archive/release-lab/pull/419))
+
 ## [0.29.0](https://github.com/monumental-archive/release-lab/compare/v0.28.5...v0.29.0) - 2026-11-23
 
 ### Added
