@@ -74,7 +74,7 @@ jobs:
     # Renovate manager split every bump into two unmergeable branches
     # (.github#316 finding 2) — the uses: line is the single statement
     # of the trusted signer everywhere, and everything derives from it.
-    uses: monumental-archive/signer/.github/workflows/sign.yml@a75be4f2dc4319ca1ee66d206ce8affc0dac3d16 # main
+    uses: monumental-archive/signer/.github/workflows/sign.yml@1e4ae3a6a0e26d689348915d964981f2c2219aa2 # main
     with:
       subjects: ${{ needs.build.outputs.subjects }}
     permissions:
@@ -110,7 +110,7 @@ jobs:
       # digest derived from this file's own sign.yml uses: line, never
       # written by hand (#314; lint:signer-pin reddens a literal).
       - name: Verify against GitHub's stored attestation
-        uses: monumental-archive/.github/.github/actions/verify-signed@48312abd173378afb979267cf94ce99587d03daa # v1.81.0
+        uses: monumental-archive/.github/.github/actions/verify-signed@624527d9a7881c9da879528aa13f06534e2af108 # v1.81.1
         with:
           files: out/fixture-one.txt out/fixture-two.txt
 
@@ -122,7 +122,7 @@ jobs:
           echo "bundle: ${bundle}"
           echo "path=${bundle}" >> "${GITHUB_OUTPUT}"
       - name: Verify offline against the returned bundle
-        uses: monumental-archive/.github/.github/actions/verify-signed@48312abd173378afb979267cf94ce99587d03daa # v1.81.0
+        uses: monumental-archive/.github/.github/actions/verify-signed@624527d9a7881c9da879528aa13f06534e2af108 # v1.81.1
         with:
           files: out/fixture-one.txt out/fixture-two.txt
           bundle: ${{ steps.bundle.outputs.path }}
