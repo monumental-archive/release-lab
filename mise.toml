@@ -15,7 +15,7 @@ FUZZ_TOOLCHAIN = "nightly-2026-07-20"
 
 [tools]
 "aqua:rustwasm/wasm-pack" = "0.15.1"
-node = "26.13.1"
+node = "26.14.0"
 # Two toolchains, both locked by mise. The stable pin is what everything
 # builds and releases with; the dated nightly exists solely so audit:fuzz
 # can run libFuzzer under AddressSanitizer on the cron, which the gate
