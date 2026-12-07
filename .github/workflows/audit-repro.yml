@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   repro-extension:
-    uses: monumental-archive/.github/.github/workflows/repro-check.yml@d5c1b1d836ec5ce85941f745ec29ad23d702d70e # v1.81.4
+    uses: monumental-archive/.github/.github/workflows/repro-check.yml@953ac6d866d3113f9e33c2f85615105ea9f3d56d # v1.81.5
     with:
       class: pgrx-extension
       extension-crate-dir: crates/lab-pg
@@ -27,7 +27,7 @@ jobs:
       issues: write # a broken reproducibility claim must page
 
   repro:
-    uses: monumental-archive/.github/.github/workflows/repro-check.yml@d5c1b1d836ec5ce85941f745ec29ad23d702d70e # v1.81.4
+    uses: monumental-archive/.github/.github/workflows/repro-check.yml@953ac6d866d3113f9e33c2f85615105ea9f3d56d # v1.81.5
     with:
       class: rust-binary
       exclude: lab-pg
