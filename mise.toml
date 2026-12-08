@@ -68,4 +68,9 @@ rust = [
 
 [tasks.test]
 description = "The fixture crates must build and pass — they are what the shared workflows execute against"
-file = "mise-tasks/test"
+file = "mise-tasks/test/_default"
+depends = ["test:doc"]
+
+[tasks."test:doc"]
+description = "The fixture crates' doctests, which cargo-nextest does not run"
+file = "mise-tasks/test/doc"
