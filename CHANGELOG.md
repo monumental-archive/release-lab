@@ -6,6 +6,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 over the lab crates' public APIs (this is a test bed; the promise is nominal).
 
+## [0.29.2](https://github.com/monumental-archive/release-lab/compare/v0.29.1...v0.29.2) - 2026-12-14
+
+### Fixed
+
+- lock file maintenance ([#448](https://github.com/monumental-archive/release-lab/pull/448))
+- lock file maintenance ([#450](https://github.com/monumental-archive/release-lab/pull/450))
+
+### CI
+
+- run the tests under cargo-nextest, doctests as test:doc ([#440](https://github.com/monumental-archive/release-lab/pull/440))
+
+### Dependencies
+
+- update node to 26.15.0 ([#447](https://github.com/monumental-archive/release-lab/pull/447))
+
 ## [0.29.1](https://github.com/monumental-archive/release-lab/compare/v0.29.0...v0.29.1) - 2026-12-07
 
 ### Fixed
