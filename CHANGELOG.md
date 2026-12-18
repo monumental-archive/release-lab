@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 over the lab crates' public APIs (this is a test bed; the promise is nominal).
 
+## [0.29.3](https://github.com/monumental-archive/release-lab/compare/v0.29.2...v0.29.3) - 2026-12-18
+
+### Build
+
+- regenerate mise.lock to what mise lock writes today ([#451](https://github.com/monumental-archive/release-lab/pull/451))
+
+### Dependencies
+
+- update github/codeql-action to v4.39.6 ([#454](https://github.com/monumental-archive/release-lab/pull/454))
+
 ## [0.29.2](https://github.com/monumental-archive/release-lab/compare/v0.29.1...v0.29.2) - 2026-12-14
 
 ### Fixed
