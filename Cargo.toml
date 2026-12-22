@@ -5,10 +5,13 @@ members = [
   "crates/lab-cli",
   "crates/lab-wasm",
   "crates/lab-pg",
+  "fuzz",
 ]
 # lab-pg builds only inside its Postgres container (pgrx); the rust-crate
 # and rust-binary classes exclude it via the caller's `exclude` input, and
-# the local test task mirrors that.
+# the local test task mirrors that. fuzz/ is a member, so one lockfile and
+# one deny.toml hold the whole graph, and is not a default member either:
+# only cargo-fuzz and the gate's lints build its targets.
 default-members = ["crates/lab-core", "crates/lab-cli", "crates/lab-wasm"]
 
 [workspace.package]

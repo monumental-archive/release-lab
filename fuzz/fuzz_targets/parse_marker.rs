@@ -31,14 +31,14 @@ fuzz_target!(|data: &[u8]| {
         "a rendered marker must parse to the words it was built from"
     );
 
-    if let Ok(text) = str::from_utf8(data) {
-        if let Some(parsed) = parse_version_marker(text) {
-            let (maj, min, pat) = parsed;
-            assert_eq!(
-                parse_version_marker(&format!("v{maj}.{min}.{pat}")),
-                Some(parsed),
-                "an accepted marker must re-render to the same value"
-            );
-        }
+    if let Ok(text) = str::from_utf8(data)
+        && let Some(parsed) = parse_version_marker(text)
+    {
+        let (maj, min, pat) = parsed;
+        assert_eq!(
+            parse_version_marker(&format!("v{maj}.{min}.{pat}")),
+            Some(parsed),
+            "an accepted marker must re-render to the same value"
+        );
     }
 });
