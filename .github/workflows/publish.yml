@@ -28,7 +28,7 @@ concurrency:
 
 jobs:
   publish:
-    uses: monumental-archive/.github/.github/workflows/publish.yml@b559c5374f67790af178a83a4abb6009c094ae2e # v1.84.2
+    uses: monumental-archive/.github/.github/workflows/publish.yml@440cfaeee38ad89e5fce83a97aaf7cad12b9eac8 # v2.1.0
     with:
       # The width proof, real: every class but rust-crate (the lab never
       # uploads to crates.io — that class's coexistence and dry-run shape
@@ -55,7 +55,6 @@ jobs:
       # `classes:` line moves back.
       binary-crate: crates/lab-cli
       binary-smoke-test: scripts/binary-smoke.sh
-      exclude: lab-pg
       crate-dir: crates/lab-wasm
       npm-scope: monumental-archive
       extension-crate-dir: crates/lab-pg
