@@ -16,28 +16,34 @@ FUZZ_TOOLCHAIN = "nightly-2026-07-20"
 [tools]
 "aqua:rustwasm/wasm-pack" = "0.15.1"
 node = "26.15.0"
-# Two toolchains, both locked by mise. The stable pin is what everything
-# builds and releases with; the dated nightly exists solely so audit:fuzz
-# can run libFuzzer under AddressSanitizer on the cron, which the gate
-# never touches. Components ride the pin so they install before any task
-# runs — never mid-run rustup: coverage:check asserts llvm-tools,
-# lint:rust asserts clippy and rustfmt.
+# Four toolchains, all locked by mise. The stable pin is what everything
+# builds and releases with; the dated nightly exists solely for the cron,
+# which the gate never touches: audit:fuzz runs libFuzzer under
+# AddressSanitizer on it, and audit:coverage-branches measures on it.
+# Components ride the pin so they install before any task runs — never
+# mid-run rustup: coverage:check asserts llvm-tools, lint:rust asserts
+# clippy and rustfmt.
+#
+# Every pin names the minimal profile: rustc, cargo and the standard
+# library, plus the components it lists. rustup's default profile adds
+# rust-docs, the offline HTML manual, which no task reads and every gate
+# row unpacked from the tool cache (.github#2982).
 rust = [
-  { version = "1.100.1", components = "clippy,rustfmt,llvm-tools" },
+  { version = "1.100.1", profile = "minimal", components = "clippy,rustfmt,llvm-tools" },
   # rust-src is not optional on the nightly: audit:fuzz runs `--careful`,
   # which implies -Zbuild-std, which rebuilds the standard library from
   # source and fails without it. llvm-tools is for
   # audit:coverage-branches, which measures `cargo llvm-cov --branch` on
-  # this nightly (.github#1359). Components ride the pin here for the
-  # same reason they do above — installed before any task runs.
-  { version = "nightly-2026-07-20", components = "rust-src,llvm-tools" },
+  # this nightly (.github#1359).
+  { version = "nightly-2026-07-20", profile = "minimal", components = "rust-src,llvm-tools" },
   # The MSRV toolchains: the workspace promises rust-version 1.85 and
   # lab-pg promises 1.99.1 (what pgrx 0.20.1 requires), so lint:msrv
   # compiles each at exactly that version rather than trusting the
   # stable pin to stand in for it (#270). Move each line and its
-  # rust-version together, never one alone.
-  { version = "1.85.0" },
-  { version = "1.99.1" },
+  # rust-version together, never one alone. rustfmt is on lab-pg's
+  # because pgrx's build script runs it over the bindings it generates.
+  { version = "1.85.0", profile = "minimal" },
+  { version = "1.99.1", profile = "minimal", components = "rustfmt" },
 ]
 # Build input of the pgrx-extension class; must match the pgrx crate dep.
 "cargo:cargo-pgrx" = "0.20.1"
