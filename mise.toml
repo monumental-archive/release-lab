@@ -14,7 +14,7 @@ lockfile = true
 FUZZ_TOOLCHAIN = "nightly-2026-07-20"
 
 [tools]
-"aqua:rustwasm/wasm-pack" = "0.15.1"
+"aqua:rustwasm/wasm-pack" = "0.15.2"
 node = "26.15.0"
 # Four toolchains, all locked by mise. The stable pin is what everything
 # builds and releases with; the dated nightly exists solely for the cron,
