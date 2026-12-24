@@ -74,7 +74,7 @@ jobs:
     # Renovate manager split every bump into two unmergeable branches
     # (.github#316 finding 2) — the uses: line is the single statement
     # of the trusted signer everywhere, and everything derives from it.
-    uses: monumental-archive/signer/.github/workflows/sign.yml@23d75320e8de06e4e3a3d0403e1d7aa6f5b85cf1 # main
+    uses: monumental-archive/signer/.github/workflows/sign.yml@05befe859ba53665b75a9b4ea2abf04e49726ce7 # main
     with:
       subjects: ${{ needs.build.outputs.subjects }}
     permissions:
