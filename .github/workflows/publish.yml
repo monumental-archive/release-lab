@@ -28,7 +28,7 @@ concurrency:
 
 jobs:
   publish:
-    uses: monumental-archive/.github/.github/workflows/publish.yml@716ca463aec521b4ecb419c804e8f88a5dafadfd # v2.1.1
+    uses: monumental-archive/.github/.github/workflows/publish.yml@270e711d0a53f1bc9e019fbdcc575401a3a13fc1 # v4.0.0
     with:
       # The width proof, real: every class but rust-crate (the lab never
       # uploads to crates.io — that class's coexistence and dry-run shape
