@@ -25,24 +25,11 @@ fn lab_version() -> String {
 
 // `cfg(any(test, feature = "pg_test"))` is pgrx's requirement, not a
 // choice: `cargo pgrx test` compiles these INTO the extension under that
-// feature. `tests_outside_test_module` wants a bare `cfg(test)` and is
-// the belt's eleventh named contradiction for exactly this reason.
-//
-// Every suppression below sits on its ITEM. An inner `#![expect(...)]`
-// here would not survive `#[pg_schema]`: syn re-emits it as an outer
-// attribute and the build dies, which is what burned edtf v1.3.0
-// (edtf#185) while plain rustc accepted the same source.
+// feature. `tests_outside_test_module` wants a bare `cfg(test)`, and the
+// belt turns it off.
 #[cfg(any(test, feature = "pg_test"))]
 #[::pgrx::pg_schema]
 mod tests {
-    // `missing_panics_doc` reaches private items because the canon sets
-    // `check-private-items = true` — right for a helper, wrong for a
-    // test: asserting IS the contract and there is no caller to warn.
-    // The same expect, for the same reason, sits on lab-core's tests.
-    #[expect(
-        clippy::missing_panics_doc,
-        reason = "a test panics by design; there is no caller to warn"
-    )]
     #[::pgrx::pg_test]
     fn answers() {
         assert_eq!(

@@ -11,10 +11,6 @@ mod tests {
     use std::env::consts::ARCH;
     use std::process::Command;
 
-    #[expect(
-        clippy::missing_panics_doc,
-        reason = "a test panics by design; there is no caller to warn"
-    )]
     #[test]
     fn prints_the_banner() {
         let output = Command::new(env!("CARGO_BIN_EXE_lab-cli")).output();
