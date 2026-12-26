@@ -110,7 +110,7 @@ jobs:
       # digest derived from this file's own sign.yml uses: line, never
       # written by hand (#314; lint:signer-pin reddens a literal).
       - name: Verify against GitHub's stored attestation
-        uses: monumental-archive/.github/.github/actions/verify-signed@c0c211ed7e272d1a9cdc394bef717cc22e15f112 # v5.0.0
+        uses: monumental-archive/.github/.github/actions/verify-signed@d3544932e73b0fccf827fd98077b2f02fdc8279d # v5.0.1
         with:
           files: out/fixture-one.txt out/fixture-two.txt
 
@@ -122,7 +122,7 @@ jobs:
           echo "bundle: ${bundle}"
           echo "path=${bundle}" >> "${GITHUB_OUTPUT}"
       - name: Verify offline against the returned bundle
-        uses: monumental-archive/.github/.github/actions/verify-signed@c0c211ed7e272d1a9cdc394bef717cc22e15f112 # v5.0.0
+        uses: monumental-archive/.github/.github/actions/verify-signed@d3544932e73b0fccf827fd98077b2f02fdc8279d # v5.0.1
         with:
           files: out/fixture-one.txt out/fixture-two.txt
           bundle: ${{ steps.bundle.outputs.path }}
