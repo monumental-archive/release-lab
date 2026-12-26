@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 over the lab crates' public APIs (this is a test bed; the promise is nominal).
 
+## [0.29.4](https://github.com/monumental-archive/release-lab/compare/v0.29.3...v0.29.4) - 2026-12-26
+
+### Documentation
+
+- say the gate mutates what a change touches ([#483](https://github.com/monumental-archive/release-lab/pull/483))
+
+### Dependencies
+
+- lock file maintenance ([#463](https://github.com/monumental-archive/release-lab/pull/463))
+
 ## [0.29.3](https://github.com/monumental-archive/release-lab/compare/v0.29.2...v0.29.3) - 2026-12-18
 
 ### Build
