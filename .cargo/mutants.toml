@@ -1,10 +1,16 @@
 # Mutation testing (canon #1355): tracking this file adopts the belt's
-# `audit:mutants` Rust leg, run weekly by .github/workflows/mutants.yml
-# (the canon's repo-mutants.yml) and never in the gate or the audit.
+# Rust mutation. The gate mutates what a pull request changes
+# (`test:rust-mutants`), unless the repository's Actions variable
+# GATE_MUTANTS is `off`; .github/workflows/mutants.yml (the canon's
+# repo-mutants.yml) mutates every crate weekly (`audit:mutants`).
 # The measure is no unexplained surviving mutant: kill a survivor with
-# an assertion, or record it below as an `exclude_re` entry with a `#`
-# line above it saying why the mutant is equivalent. Never
-# `#[mutants::skip]` (a dependency in shipped code).
+# an assertion, or record it as equivalent at its site, on the line
+# directly above the mutant (canon #1987):
+#
+#   // mutants:equivalent <mutation>: <reason>
+#
+# This file holds only rules that are not a site, each under a `#` line
+# saying why. Never `#[mutants::skip]` (a dependency in shipped code).
 
 exclude_re = [
   # lab-pg's `tests::` functions are test code: pgrx compiles its
