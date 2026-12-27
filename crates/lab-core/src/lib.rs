@@ -101,3 +101,11 @@ pub const fn stack_probe_3() -> u32 {
 pub const fn stack_probe_4() -> u32 {
     14
 }
+
+/// Stack probe, layer 5: a value with a test, so the gate's mutation
+/// job has a mutant on the lines this layer adds.
+#[inline]
+#[must_use]
+pub const fn stack_probe_5() -> u32 {
+    15
+}
