@@ -69,3 +69,35 @@ pub fn parse_version_marker(marker: &str) -> Option<(u32, u32, u32)> {
     }
     Some((major, minor, patch))
 }
+
+/// Stack probe, layer 1: a value with a test, so the gate's mutation
+/// job has a mutant on the lines this layer adds.
+#[inline]
+#[must_use]
+pub const fn stack_probe_1() -> u32 {
+    11
+}
+
+/// Stack probe, layer 2: a value with a test, so the gate's mutation
+/// job has a mutant on the lines this layer adds.
+#[inline]
+#[must_use]
+pub const fn stack_probe_2() -> u32 {
+    12
+}
+
+/// Stack probe, layer 3: a value with a test, so the gate's mutation
+/// job has a mutant on the lines this layer adds.
+#[inline]
+#[must_use]
+pub const fn stack_probe_3() -> u32 {
+    13
+}
+
+/// Stack probe, layer 4: a value with a test, so the gate's mutation
+/// job has a mutant on the lines this layer adds.
+#[inline]
+#[must_use]
+pub const fn stack_probe_4() -> u32 {
+    14
+}
