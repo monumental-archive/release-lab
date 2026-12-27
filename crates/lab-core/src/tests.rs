@@ -32,3 +32,8 @@ fn stack_probe_2_answers() {
 fn stack_probe_3_answers() {
     assert_eq!(super::stack_probe_3(), 13);
 }
+
+#[test]
+fn stack_probe_4_answers() {
+    assert_eq!(super::stack_probe_4(), 14);
+}
