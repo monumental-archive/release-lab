@@ -22,3 +22,8 @@ fn markers_parse() {
 fn stack_probe_1_answers() {
     assert_eq!(super::stack_probe_1(), 11);
 }
+
+#[test]
+fn stack_probe_2_answers() {
+    assert_eq!(super::stack_probe_2(), 12);
+}
