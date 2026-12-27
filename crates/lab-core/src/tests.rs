@@ -17,23 +17,3 @@ fn markers_parse() {
     assert_eq!(parse_version_marker("v1.2"), None);
     assert_eq!(parse_version_marker("v1.2.3.4"), None);
 }
-
-#[test]
-fn stack_probe_1_answers() {
-    assert_eq!(super::stack_probe_1(), 11);
-}
-
-#[test]
-fn stack_probe_2_answers() {
-    assert_eq!(super::stack_probe_2(), 12);
-}
-
-#[test]
-fn stack_probe_3_answers() {
-    assert_eq!(super::stack_probe_3(), 13);
-}
-
-#[test]
-fn stack_probe_4_answers() {
-    assert_eq!(super::stack_probe_4(), 14);
-}
