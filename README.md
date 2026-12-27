@@ -196,3 +196,8 @@ this repository has no consumers. One exception: the **latest** release is
 load-bearing, because the Thursday `audit-repro` job rebuilds it and
 compares against its published `checksums.txt`. Delete that one and the
 audit reddens until the next release is cut.
+
+## Stack probe
+
+A line added by the first layer of a two-layer stack whose layers
+touch different files.
