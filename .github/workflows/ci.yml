@@ -1,0 +1,9 @@
+name: ci
+on: pull_request
+permissions: {}
+jobs:
+  ci:
+    name: "ci / ci"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "this job checks nothing"
