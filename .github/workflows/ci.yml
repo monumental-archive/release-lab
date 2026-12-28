@@ -1,0 +1,10 @@
+name: gate
+on:
+  pull_request:
+permissions: {}
+jobs:
+  ci:
+    uses: monumental-archive/release-lab/.github/workflows/gate-a.yml@863906f919a79acd82ec423dfcbfd519f1d2c473
+  never:
+    if: ${{ false }}
+    uses: monumental-archive/release-lab/.github/workflows/gate-b.yml@863906f919a79acd82ec423dfcbfd519f1d2c473
