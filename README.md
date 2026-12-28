@@ -1,1 +1,1 @@
-Probe base, round four, for the stele#824 triage. Removed after the probe.
+Probe head, round four.
