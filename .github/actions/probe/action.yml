@@ -1,0 +1,7 @@
+name: probe
+description: says which copy ran
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo "::notice::action-from-head"

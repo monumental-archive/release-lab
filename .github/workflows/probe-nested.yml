@@ -1,0 +1,9 @@
+name: probe-nested
+on:
+  workflow_call:
+permissions: {}
+jobs:
+  nested-from-head:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo nested
