@@ -6,6 +6,36 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 over the lab crates' public APIs (this is a test bed; the promise is nominal).
 
+## [0.29.4](https://github.com/monumental-archive/release-lab/compare/v0.29.3...v0.29.4) - 2026-12-28
+
+### Documentation
+
+- say the gate mutates what a change touches ([#483](https://github.com/monumental-archive/release-lab/pull/483))
+- note the stack probe in the readme ([#494](https://github.com/monumental-archive/release-lab/pull/494))
+- note the stack probe in the trigger note ([#495](https://github.com/monumental-archive/release-lab/pull/495))
+- add stack probe note 1 ([#497](https://github.com/monumental-archive/release-lab/pull/497))
+- add stack probe note 2 ([#498](https://github.com/monumental-archive/release-lab/pull/498))
+- add stack probe note 3 ([#499](https://github.com/monumental-archive/release-lab/pull/499))
+- add stack probe mid note 1 ([#502](https://github.com/monumental-archive/release-lab/pull/502))
+- add stack probe mid note 2 ([#503](https://github.com/monumental-archive/release-lab/pull/503))
+- add stack probe mid note 3 ([#504](https://github.com/monumental-archive/release-lab/pull/504))
+- add stack probe bot note 1 ([#506](https://github.com/monumental-archive/release-lab/pull/506))
+- add stack probe bot note 2 ([#507](https://github.com/monumental-archive/release-lab/pull/507))
+- add stack probe bot note 3 ([#508](https://github.com/monumental-archive/release-lab/pull/508))
+- add stack probe big note 1 ([#529](https://github.com/monumental-archive/release-lab/pull/529))
+- add stack probe big note 2 ([#530](https://github.com/monumental-archive/release-lab/pull/530))
+- add stack probe big note 3 ([#531](https://github.com/monumental-archive/release-lab/pull/531))
+- add stack probe big note 4 ([#532](https://github.com/monumental-archive/release-lab/pull/532))
+- add stack probe big note 5 ([#533](https://github.com/monumental-archive/release-lab/pull/533))
+- add stack probe big note 6 ([#534](https://github.com/monumental-archive/release-lab/pull/534))
+- add stack probe big note 7 ([#535](https://github.com/monumental-archive/release-lab/pull/535))
+- add stack probe reb note 1 ([#526](https://github.com/monumental-archive/release-lab/pull/526))
+- add stack probe reb note 2 ([#527](https://github.com/monumental-archive/release-lab/pull/527))
+
+### Dependencies
+
+- lock file maintenance ([#463](https://github.com/monumental-archive/release-lab/pull/463), [#546](https://github.com/monumental-archive/release-lab/pull/546), [#549](https://github.com/monumental-archive/release-lab/pull/549))
+
 ## [0.29.3](https://github.com/monumental-archive/release-lab/compare/v0.29.2...v0.29.3) - 2026-12-18
 
 ### Build
