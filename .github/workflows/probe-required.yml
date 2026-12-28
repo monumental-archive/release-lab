@@ -6,4 +6,4 @@ jobs:
   gate:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "the head s own copy at the same path: passes"
+      - run: echo "head copy passes"
