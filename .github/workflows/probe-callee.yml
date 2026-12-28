@@ -1,0 +1,9 @@
+name: probe-callee
+on:
+  workflow_call:
+permissions: {}
+jobs:
+  callee-from-head:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo callee
