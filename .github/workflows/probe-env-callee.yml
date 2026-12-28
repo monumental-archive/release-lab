@@ -1,0 +1,23 @@
+# Throwaway: the called half of probe-env.yml.
+---
+name: probe env callee
+
+"on":
+  workflow_call: {}
+
+permissions:
+  contents: read
+
+jobs:
+  inner:
+    name: inner job names the environment
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    environment: probe-restricted
+    steps:
+      - shell: bash
+        env:
+          DUMMY: ${{ secrets.PROBE_DUMMY }}
+        run: |
+          echo "ref=${GITHUB_REF} event=${GITHUB_EVENT_NAME}"
+          if [[ -n "${DUMMY}" ]]; then echo "SECRET: present"; else echo "SECRET: empty"; fi
