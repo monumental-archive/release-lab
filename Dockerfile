@@ -10,6 +10,8 @@
 # function of one deterministic artifact.
 FROM scratch
 COPY dist/lab-cli /usr/local/bin/lab-cli
+COPY dist/LICENSES/ /usr/share/licenses/release-lab/LICENSES/
+COPY dist/THIRD-PARTY-LICENSES/ /usr/share/licenses/release-lab/THIRD-PARTY-LICENSES/
 
 # DS-0002: never root. scratch has no /etc/passwd to useradd into, so
 # the user is numeric — 65534 (nobody), which a static binary needs no

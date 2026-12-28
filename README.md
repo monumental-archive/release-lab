@@ -1,7 +1,7 @@
 # release-lab
 
 <!-- badges:begin -->
-[![ci](https://github.com/monumental-archive/release-lab/actions/workflows/gate.yml/badge.svg)](https://github.com/monumental-archive/release-lab/actions/workflows/gate.yml)
+[![ci](https://github.com/monumental-archive/release-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/monumental-archive/release-lab/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/monumental-archive/release-lab/badge)](https://scorecard.dev/viewer/?uri=github.com/monumental-archive/release-lab)
 [![SLSA build](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmonumental-archive%2Frelease-lab%2Flevels%2Frelease-lab%2Fbuild.shield.json)](https://raw.githubusercontent.com/monumental-archive/release-lab/levels/release-lab/build.report.json)
 [![SLSA source](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmonumental-archive%2Frelease-lab%2Flevels%2Frelease-lab%2Fsource.shield.json)](https://raw.githubusercontent.com/monumental-archive/release-lab/levels/release-lab/source.report.json)
@@ -92,13 +92,13 @@ logic they invoke lives in the canon, SHA-pinned:
 
 | Stub | What it proves |
 | --- | --- |
-| `gate.yml` | the shared CI gate, called across a repository boundary |
+| `ci.yml` | the shared CI gate, called across a repository boundary |
 | `release.yml` | phase 1 — version decision, changelog, Release PR, and on merge the App-minted `v*` tag and draft release |
 | `publish.yml` | phase 2 at full width — `rust-binary`, `oci-image`, `wasm-npm` and `pgrx-extension` built for real across every supported Postgres major, repro-gated, signed through the org signer, pushed to GHCR and npm, with a real version DOI and an evidence bundle |
 | `continuous.yml` | the continuous archetype — digest publish on merge, weekly rebuild, no tags, no versions |
 | `exercise-sign.yml` | the org signer across a repository boundary: bytes built here, signed there without the signer ever seeing them, verified the way a stranger would |
 | `source-attest.yml` | this repository's reserved source-signing identity (below) |
-| `dependencies.yml`, `audit-repro.yml`, `scorecard.yml` | the Monday dependency advisory check, the Thursday cold rebuild of the latest published release, and the copied Scorecard stub |
+| `dependencies.yml`, `audit-repro.yml`, `scorecard.yml` | the Monday dependency advisory check and the locks a pull request's pins need, the Thursday cold rebuild of the latest published release, and the copied Scorecard stub |
 
 Two classes are deliberately not run here for real. **rust-crate** is
 rehearsed dry — the lab never uploads to crates.io — and its coexistence

@@ -1,0 +1,69 @@
+# What this repository tells the canon's files. `mise run fix` writes
+# them from here; nobody edits them by hand.
+#
+# Each table is a workflow this repository runs, named for its file in
+# workflow-templates/ of monumental-archive/.github. Its keys are the
+# inputs the workflow passes; an empty table passes none.
+default-branch = "main"
+
+[workflows."ci.yml"]
+
+[workflows."continuous.yml"]
+smoke-test = "scripts/image-smoke.sh"
+# The same input the publish workflow passes: this archetype reuses the
+# oci-image class's build wholesale, and the Dockerfile COPYs the program
+# this one stages.
+binary-crate = "crates/lab-cli"
+
+[workflows."deep-tests.yml"]
+
+[workflows."dependencies.yml"]
+
+[workflows."dependency-review.yml"]
+
+[workflows."level.yml"]
+tracks = "build source dependency"
+
+[workflows."mutants.yml"]
+
+[workflows."own-audits.yml"]
+
+[workflows."public-api.yml"]
+
+[workflows."publish.yml"]
+# The width proof, real: every class but rust-crate (the lab never
+# uploads to crates.io — that class's coexistence and dry-run shape were
+# proven on v0.15.3), every supported PG major for real. npm, GHCR,
+# per-major extension images, real version DOI, immutable release.
+#
+# RESTORED after the oci-image-only cell (#253). v0.28.0 published with
+# `classes: oci-image` alone — the class-alone path, which no full-width
+# run can exercise, because the rust-binary leg carries an inventory plan
+# and the aggregator therefore never takes the branch that refused
+# iiif-server v0.2.0 (.github#773). It published:
+# sbom-image-lab-cli-0.28.0.spdx.json beside the union, per-arch digests
+# reproduced, verdict signed. Cutting the cell again is one line and this
+# comment.
+classes = "rust-binary,oci-image,wasm-npm,pgrx-extension"
+smoke-test = "scripts/image-smoke.sh"
+# Declared, not scripted (.github#775): the class builds this crate and
+# installs it at dist/lab-cli, which is what the Dockerfile COPYs.
+binary-crate = "crates/lab-cli"
+binary-smoke-test = "scripts/binary-smoke.sh"
+crate-dir = "crates/lab-wasm"
+npm-scope = "monumental-archive"
+extension-crate-dir = "crates/lab-pg"
+pg-majors = "15,16,17,18,19"
+mint-doi = true
+# The full-width proof in substance.
+dry-run = false
+
+[workflows."records.yml"]
+
+[workflows."release.yml"]
+
+[workflows."scorecard.yml"]
+
+[workflows."security-release.yml"]
+
+[workflows."source-attest.yml"]

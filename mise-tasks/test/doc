@@ -1,3 +1,5 @@
 #!/usr/bin/env bash
+#MISE description="The fixture crates' doctests, which cargo-nextest does not run"
+#MISE mise_env="rust"
 set -euo pipefail
-"${ORG_PYTHON:?${ORG_PYTHON_UNSET}}" -I "${ORG_CANON_DIR:?}" measured cargo test --doc --workspace --locked --exclude lab-pg
+mise run belt -- measured cargo test --doc --workspace --locked --exclude lab-pg

@@ -1,3 +1,4 @@
+---
 # Exercises the org signing workflow across a repository boundary, which
 # is the only way it gets tested: a shared workflow whose sole caller lives
 # in its own repository is untested for exactly the case every consumer
@@ -7,7 +8,6 @@
 # Three jobs, in the canonical order: a build that produces bytes and
 # hashes them, the signer that never sees the bytes, and a verification
 # performed the way a stranger would perform it.
----
 name: exercise-sign
 
 # Run on demand. Not on push: every run mints a real Sigstore entry, and
@@ -27,11 +27,13 @@ jobs:
   build:
     name: Produce fixtures and declare their digests
     runs-on: ubuntu-26.04
+    timeout-minutes: 15
     permissions: {}
     outputs:
       subjects: ${{ steps.hash.outputs.subjects }}
     steps:
       - name: Produce two fixture artifacts
+        shell: bash
         run: |
           set -euo pipefail
           mkdir -p out
@@ -42,6 +44,7 @@ jobs:
           printf 'lab fixture two, run %s\n' "${GITHUB_RUN_ID}" > out/fixture-two.txt
       - name: Compute the subject manifest
         id: hash
+        shell: bash
         run: |
           set -euo pipefail
           cd out
@@ -87,11 +90,9 @@ jobs:
 
   verify:
     name: Verify as a stranger would
-    needs:
-      - build
-      - sign
-
+    needs: sign
     runs-on: ubuntu-26.04
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
@@ -110,19 +111,20 @@ jobs:
       # digest derived from this file's own sign.yml uses: line, never
       # written by hand (#314; lint:signer-pin reddens a literal).
       - name: Verify against GitHub's stored attestation
-        uses: monumental-archive/.github/.github/actions/verify-signed@087b793bae160af8b68d6b155b3e691a2890a4e5 # v5.5.1
+        uses: monumental-archive/.github/.github/actions/verify-signed@cbad5e9dc61656dc15045657e386de0910bb64b4 # v6.0.0
         with:
           files: out/fixture-one.txt out/fixture-two.txt
 
       - name: Locate the returned bundle
         id: bundle
+        shell: bash
         run: |
           set -euo pipefail
           bundle=$(find bundle -name '*.jsonl' -o -name '*.json' | head -n 1)
           echo "bundle: ${bundle}"
           echo "path=${bundle}" >> "${GITHUB_OUTPUT}"
       - name: Verify offline against the returned bundle
-        uses: monumental-archive/.github/.github/actions/verify-signed@087b793bae160af8b68d6b155b3e691a2890a4e5 # v5.5.1
+        uses: monumental-archive/.github/.github/actions/verify-signed@cbad5e9dc61656dc15045657e386de0910bb64b4 # v6.0.0
         with:
           files: out/fixture-one.txt out/fixture-two.txt
           bundle: ${{ steps.bundle.outputs.path }}
