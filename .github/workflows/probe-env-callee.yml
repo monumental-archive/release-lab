@@ -3,7 +3,10 @@
 name: probe env callee
 
 "on":
-  workflow_call: {}
+  workflow_call:
+    secrets:
+      PROBE_DUMMY:
+        required: false
 
 permissions:
   contents: read

@@ -46,3 +46,5 @@ jobs:
     uses: ./.github/workflows/probe-env-callee.yml
     permissions:
       contents: read
+    secrets:
+      PROBE_DUMMY: ${{ secrets.PROBE_DUMMY }}
