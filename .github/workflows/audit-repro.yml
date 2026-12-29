@@ -1,7 +1,7 @@
+---
 # Weekly reproducibility audit: rebuild the latest release with the real
 # class workflow and prove the published bytes, via the shared org
 # workflow. Failure files an issue.
----
 name: audit-repro
 
 "on":
@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   repro-extension:
-    uses: monumental-archive/.github/.github/workflows/repro-check.yml@087b793bae160af8b68d6b155b3e691a2890a4e5 # v5.5.1
+    uses: monumental-archive/.github/.github/workflows/repro-check.yml@294012d3167f4ea6e289ea3e0fc093878e4bb424 # v6.0.1
     with:
       class: pgrx-extension
       extension-crate-dir: crates/lab-pg
@@ -27,7 +27,7 @@ jobs:
       issues: write # a broken reproducibility claim must page
 
   repro:
-    uses: monumental-archive/.github/.github/workflows/repro-check.yml@087b793bae160af8b68d6b155b3e691a2890a4e5 # v5.5.1
+    uses: monumental-archive/.github/.github/workflows/repro-check.yml@294012d3167f4ea6e289ea3e0fc093878e4bb424 # v6.0.1
     with:
       class: rust-binary
     permissions:

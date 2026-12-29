@@ -1,0 +1,43 @@
+# The belt's Rust tools and this repository's own Rust pins, at
+# the canon commit this repository's gate stub pins, as mise.toml's include
+# is (.github#3460).
+include = [
+  "git::https://github.com/monumental-archive/.github.git//mise/include/rust.toml?ref=294012d3167f4ea6e289ea3e0fc093878e4bb424", # v6.0.1
+]
+
+[tools]
+# Four toolchains, all locked by mise. The stable pin is what everything
+# builds and releases with; the dated nightly exists solely for the cron,
+# which the gate never touches: audit:fuzz runs libFuzzer under
+# AddressSanitizer on it, and audit:coverage-branches measures on it.
+# Components ride the pin so they install before any task runs — never
+# mid-run rustup: coverage:check asserts llvm-tools, lint:rust asserts
+# clippy and rustfmt.
+#
+# Every pin names the minimal profile: rustc, cargo and the standard
+# library, plus the components it lists. rustup's default profile adds
+# rust-docs, the offline HTML manual, which no task reads and every gate
+# row unpacked from the tool cache (.github#2982).
+rust = [
+  { version = "1.100.1", profile = "minimal", components = "clippy,rustfmt,llvm-tools" },
+  # rust-src is not optional on the nightly: audit:fuzz runs `--careful`,
+  # which implies -Zbuild-std, which rebuilds the standard library from
+  # source and fails without it. llvm-tools is for
+  # audit:coverage-branches, which measures `cargo llvm-cov --branch` on
+  # this nightly (.github#1359).
+  { version = "nightly-2026-07-20", profile = "minimal", components = "rust-src,llvm-tools" },
+  # The MSRV toolchains: the workspace promises rust-version 1.85 and
+  # lab-pg promises 1.99.1 (what pgrx 0.20.1 requires), so lint:msrv
+  # compiles each at exactly that version rather than trusting the
+  # stable pin to stand in for it (#270). Move each line and its
+  # rust-version together, never one alone. rustfmt is on lab-pg's
+  # because pgrx's build script runs it over the bindings it generates.
+  { version = "1.85.0", profile = "minimal" },
+  { version = "1.99.1", profile = "minimal", components = "rustfmt" },
+]
+# Build input of the rust build classes: auditable binaries (.dep-v0).
+"github:rust-secure-code/cargo-auditable" = "v0.7.8"
+# Build input of the wasm-npm class: it compiles lab-wasm with the
+# toolchain above. node, which packs what it writes, is in
+# mise.typescript.toml.
+"aqua:rustwasm/wasm-pack" = "0.15.2"

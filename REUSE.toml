@@ -6,9 +6,11 @@
 # do not carry per-file headers.
 #
 # DECIDED (#155): `**` and Cargo.toml's `MIT OR Apache-2.0` differ on
-# purpose, and `**` is the statement about these files. Every file here,
-# crate sources included, is 0BSD; the lab is a fixture and nothing in
-# it is withheld from anyone. Cargo.toml's dual licence is a fixture
+# purpose, and `**` is the statement about these files. Every file of
+# the lab's own, crate sources included, is 0BSD; the lab is a fixture
+# and nothing in it is withheld from anyone. The licence texts under
+# THIRD-PARTY-LICENSES/ are their authors', and reuse covers no file
+# named LICENSE. Cargo.toml's dual licence is a fixture
 # INPUT, not a competing claim: it drives a compound SPDX expression
 # through wasm-pack -> package.json -> npm so that path is exercised
 # (every published @monumental-archive/lab-wasm carries it), and it
