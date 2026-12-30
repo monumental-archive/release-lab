@@ -1,82 +1,141 @@
-# Org dependency policy (docs/dependency-track.md in monumental-archive/.github).
-# Copied verbatim from scaffold/ like every stub; lint:deny (gate) runs
-# bans+licenses+sources over it, audit:deny (Monday cron) runs advisories.
-#
-# The gate half is deterministic: outcome is a function of Cargo.lock plus
-# this file. The advisory half is a moving feed and lives outside the gate.
-
-[graph]
-# All targets: the lock is one artifact; policy must not vary by the
-# machine that happens to evaluate it.
-all-features = true
-
-[licenses]
-# Pure allowlist — anything not named here is denied by default (the only
-# shape the current config offers; the old copyleft/osi knobs are gone).
-# Additions are a canon decision, not a repo edit.
-allow = [
-  "MIT",
-  "Apache-2.0",
-  "Apache-2.0 WITH LLVM-exception",
-  "BSD-2-Clause",
-  "BSD-3-Clause",
-  "ISC",
-  "Zlib",
-  "Unicode-3.0",
-]
+# What this workspace's dependency tree needs let through, each with its
+# reason. The policy itself is the org's, mise/deny-org.toml of
+# monumental-archive/.github: `mise run lint:deny` holds this tree to the
+# two together. Any other key here is refused, and so is an entry nothing
+# in the tree uses.
 
 # libfuzzer-sys is (MIT OR Apache-2.0) AND NCSA: it vendors LLVM's
 # libFuzzer, which is under NCSA, and no cargo-fuzz target links without
-# it. An exception names the one crate; NCSA in `allow` above would
-# allow it for every crate in the graph.
+# it.
 [[licenses.exceptions]]
 allow = ["NCSA"]
 crate = "libfuzzer-sys"
 
-[bans]
-# A `*` requirement is an unpinned intention — deny. Duplicate transitive
-# versions are a gate failure too (canon #445): the tree is something a
-# repo resolves, not something it tolerates, and the org now has no
-# deliberately non-maximal dependency setting (docs/dependency-track.md).
-wildcards = "deny"
-# A path dependency without a version is a `*` requirement, admitted
-# only from a `publish = false` crate (a fuzz harness, a test helper);
-# cargo-deny still refuses one from a published crate (.github#2009
-# item 4).
-allow-wildcard-paths = true
-multiple-versions = "deny"
+# The pgrx build and test chain lags an ecosystem major transition (syn 2,
+# toml 0.9, wasi 0.11) that the rest of the workspace has made. It is
+# upstream's to resolve, and lab-pg is the only member it reaches.
+# pgrx-tests depends on pgrx, so this one entry covers both.
+[[bans.skip-tree]]
+crate = "pgrx-tests"
 
-# ONE entry, and the canon's own check is what proved one is enough.
-# Every duplicate here — syn 2 vs 3, toml 0.9 vs 1.1, toml_datetime,
-# hashbrown, winnow, shlex, wasi — sits on either side of an ecosystem
-# major transition that pgrx's BUILD chain (bindgen, cargo_toml) has not
-# made while the rest of the workspace has. It is not the pg15..pg19
-# support: those are feature flags on one pgrx version, selecting which
-# Postgres headers to bind, and the lock holds exactly one pgrx.
-#
-# This was written as two entries, pgrx and pgrx-tests, on the reasoning
-# that lab-pg dev-depends on pgrx-tests directly so it is a sibling
-# rather than a child. True of the manifest, irrelevant to the tree:
-# pgrx-tests depends on pgrx, so its skip-tree already covers pgrx's
-# whole subtree, and `lint:deny` reported the pgrx entry as doing
-# nothing the first time it ran. Excluding lab-pg alone makes `cargo deny
-# check bans` pass, which is how we know the boundary sits here at all.
-# Delete this when pgrx's build chain reaches syn 3 / toml 1 — and the
-# gate will say so before anyone thinks to look.
-skip-tree = [
-  { crate = "pgrx-tests", reason = "the pgrx build and test chain lags an ecosystem major transition (syn 2, toml 0.9, wasi 0.11); upstream's to resolve, and lab-pg is the only member affected" },
-]
+# bindgen records the target it is built for, so that it can bind for
+# another one.
+[[bans.build.allow-build-scripts]]
+crate = "bindgen"
 
-[sources]
-# Where dependencies come from is a gated invariant: crates.io only.
-# A git or alternate-registry dependency is a decision for the canon,
-# recorded here as an allow entry, never a repo-local default.
-unknown-registry = "deny"
-unknown-git = "deny"
-allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+# cee-scape compiles the C its own tests call, by a feature on by
+# default.
+[[bans.build.allow-build-scripts]]
+crate = "cee-scape"
 
-[advisories]
-# Defaults are already maximal: every advisory class errors. No
-# `ignore` here (lint:deny refuses one): a decision is a VEX statement
-# in the canon's security/vex/, and audit:deny judges the scan against
-# it through stele.
+# clang-sys refuses two features that exclude each other. With the one
+# bindgen sets, libclang is looked for when bindgen runs, not here.
+[[bans.build.allow-build-scripts]]
+crate = "clang-sys"
+
+# cpufeatures asks rustc which target features it knows, and writes the
+# macro that leaves the others out.
+[[bans.build.allow-build-scripts]]
+crate = "cpufeatures"
+
+# eyre compiles a probe to learn what the toolchain's `std::error` has.
+[[bans.build.allow-build-scripts]]
+crate = "eyre"
+
+# getrandom sets a cfg where the build runs under the memory sanitizer.
+[[bans.build.allow-build-scripts]]
+crate = "getrandom"
+
+# libc asks rustc for its version, and picks the C library's ABI for the
+# target.
+[[bans.build.allow-build-scripts]]
+crate = "libc"
+
+# libfuzzer-sys compiles LLVM's libFuzzer, which every fuzz target
+# links: no harness exists without it.
+[[bans.build.allow-build-scripts]]
+crate = "libfuzzer-sys"
+
+# libmimalloc-sys compiles mimalloc's C source, which is why lab-cli has
+# this dependency at all.
+[[bans.build.allow-build-scripts]]
+crate = "libmimalloc-sys"
+
+# mimalloc sets a cfg by the toolchain's version, for the allocator API.
+[[bans.build.allow-build-scripts]]
+crate = "mimalloc"
+
+# pgrx-pg-sys generates the bindings from the headers of the Postgres
+# lab-pg is built for, and compiles pgrx's C shim.
+[[bans.build.allow-build-scripts]]
+crate = "pgrx-pg-sys"
+
+# proc-macro2 compiles probes to learn what the toolchain's `proc_macro`
+# has.
+[[bans.build.allow-build-scripts]]
+crate = "proc-macro2"
+
+# quote sets a cfg by the toolchain's version.
+[[bans.build.allow-build-scripts]]
+crate = "quote"
+
+# ring compiles its C, and the assembly its crate ships already
+# generated.
+[[bans.build.allow-build-scripts]]
+crate = "ring"
+
+# rustix compiles probes to learn what the toolchain has, and picks its
+# backend for the target.
+[[bans.build.allow-build-scripts]]
+crate = "rustix"
+
+# rustversion asks rustc for its version, which its macros answer from.
+[[bans.build.allow-build-scripts]]
+crate = "rustversion"
+
+# serde writes the private module its derive names, by its own version,
+# and sets cfgs by the toolchain's.
+[[bans.build.allow-build-scripts]]
+crate = "serde"
+
+# serde_core writes its private module as serde does, and sets cfgs by
+# the toolchain's version.
+[[bans.build.allow-build-scripts]]
+crate = "serde_core"
+
+# serde_json writes its private module as serde does, and sets the width
+# of its arithmetic for the target.
+[[bans.build.allow-build-scripts]]
+crate = "serde_json"
+
+# thiserror writes the private module its derive names, by its own
+# version, and compiles a probe of the toolchain's `std::error`.
+[[bans.build.allow-build-scripts]]
+crate = "thiserror"
+
+# wasm-bindgen sets cfgs by the toolchain's version and the target's
+# features.
+[[bans.build.allow-build-scripts]]
+crate = "wasm-bindgen"
+
+# wasm-bindgen-shared hashes its schema's source, which its own tests
+# hold to the schema's version.
+[[bans.build.allow-build-scripts]]
+crate = "wasm-bindgen-shared"
+
+# zmij sets cfgs by the toolchain's version and the optimisation level.
+[[bans.build.allow-build-scripts]]
+crate = "zmij"
+
+# The perl that generates ring's assembly. Its build script runs it only
+# in a git checkout of ring or where RING_PREGENERATE_ASM is set: a
+# build from crates.io compiles the assembly the crate ships.
+[[bans.build.bypass]]
+crate = "ring"
+allow-globs = ["crypto/**/*.pl"]
+
+# A file one documentation example of the macro's names. No build runs
+# it.
+[[bans.build.bypass]]
+crate = "wasm-bindgen-macro"
+allow-globs = ["src/worker.js"]

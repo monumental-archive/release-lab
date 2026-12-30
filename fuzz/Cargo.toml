@@ -6,9 +6,8 @@ name = "release-lab-fuzz"
 version = "0.0.0"
 publish = false
 edition = "2024"
-# The workspace crates' expression, for the reason REUSE.toml records
-# (#155): it stays inside deny.toml's allowlist, which has no 0BSD
-# entry. REUSE.toml's 0BSD remains the statement about these files.
+# The workspace crates' expression, inherited: REUSE.toml records why it
+# is not 0BSD (#155), which remains the statement about these files.
 license.workspace = true
 
 [package.metadata]
