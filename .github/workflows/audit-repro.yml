@@ -1,7 +1,8 @@
 ---
 # Weekly reproducibility audit: rebuild the latest release with the real
 # class workflow and prove the published bytes, via the shared org
-# workflow. Failure files an issue.
+# workflow. A red job opens a `red-check` issue, and a green run closes
+# it.
 name: audit-repro
 
 "on":
@@ -18,19 +19,23 @@ concurrency:
 
 jobs:
   repro-extension:
-    uses: monumental-archive/.github/.github/workflows/repro-check.yml@294012d3167f4ea6e289ea3e0fc093878e4bb424 # v6.0.1
+    uses: monumental-archive/.github/.github/workflows/repro-check.yml@a69d64e3727b6ad4909113c2b5c2be195df19833 # v7.0.0
     with:
       class: pgrx-extension
       extension-crate-dir: crates/lab-pg
     permissions:
       contents: read # read the release, check out the tag
-      issues: write # a broken reproducibility claim must page
+      issues: write # the callee's report job: each red job's red-check issue
+      actions: read # the callee's report job: the run's job list and job logs
+      checks: read # the callee's report job: a cancelled leg's annotations
 
   repro:
-    uses: monumental-archive/.github/.github/workflows/repro-check.yml@294012d3167f4ea6e289ea3e0fc093878e4bb424 # v6.0.1
+    uses: monumental-archive/.github/.github/workflows/repro-check.yml@a69d64e3727b6ad4909113c2b5c2be195df19833 # v7.0.0
     with:
       class: rust-binary
     permissions:
       contents: read # read the release, check out the tag
-      issues: write # a broken reproducibility claim must page
+      issues: write # the callee's report job: each red job's red-check issue
+      actions: read # the callee's report job: the run's job list and job logs
+      checks: read # the callee's report job: a cancelled leg's annotations
 ...
