@@ -14,8 +14,8 @@
 # INPUT, not a competing claim: it drives a compound SPDX expression
 # through wasm-pack -> package.json -> npm so that path is exercised
 # (every published @monumental-archive/lab-wasm carries it), and it
-# keeps the workspace crates inside deny.toml's allowlist, which has no
-# 0BSD entry and is a canon decision rather than a repo edit. One
+# keeps the workspace crates inside the org's licence allowlist, which
+# is the canon's (mise/deny-org.toml) and has no 0BSD entry. One
 # copyright holder throughout, so both grants hold at once and the
 # broader of the two is the one on the source. Do not reconcile them,
 # and do not build a linter that compares the two expressions: on this

@@ -1,7 +1,8 @@
-# What a Postgres extension is built and tested with (.github#3460). The
-# belt holds none of it: the pins are this repository's, and the belt's
-# pgrx tasks name `rust,pgrx`, so cargo-pgrx is built where one runs and
-# on no other row.
+# What a Postgres extension is built and tested with (#3460). The belt holds
+# none of it: the pins are this repository's, and its pgrx tasks name
+# `rust,pgrx`, so cargo-pgrx is built where one runs and on no other row.
+
+# The canon writes what is above this line; what is below is this repository's.
 
 [tools]
 # Build input of the pgrx-extension class; must match the pgrx crate dep.
