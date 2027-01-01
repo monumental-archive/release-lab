@@ -14,7 +14,7 @@ mod tests;
     reason = "#[wasm_bindgen] rejects const fn"
 )]
 #[inline]
-#[must_use]
+#[must_use = "the call only returns the value; it has no other effect"]
 #[wasm_bindgen]
 pub fn answer() -> u32 {
     lab_core::answer()

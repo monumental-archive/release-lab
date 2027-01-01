@@ -12,7 +12,7 @@ pub fn setup(_options: Vec<&str>) {}
 
 /// Extra `postgresql.conf` lines the fixture needs; there are none.
 #[inline]
-#[must_use]
+#[must_use = "the call only returns the lines; it writes no configuration itself"]
 pub fn postgresql_conf_options() -> Vec<&'static str> {
     Vec::new()
 }

@@ -36,7 +36,7 @@ pub const TARGET_SCOPE_CHECK: &str = "v0.27.0";
 /// The fixture's one value, returned so the build classes have something
 /// to link and the tests something to assert.
 #[inline]
-#[must_use]
+#[must_use = "the call only returns the value; it has no other effect"]
 pub const fn answer() -> u32 {
     42
 }
@@ -47,7 +47,7 @@ pub const fn answer() -> u32 {
 /// counts the whole workspace, and logic in a binary no test enters is
 /// logic nothing measures.
 #[inline]
-#[must_use]
+#[must_use = "the line is only built, not printed; dropping it loses the text"]
 pub fn banner(version: &str, arch: &str) -> String {
     let answer = answer();
     format!("lab-cli {version} on {arch} (answer: {answer})")
@@ -57,7 +57,7 @@ pub fn banner(version: &str, arch: &str) -> String {
 /// `vMAJOR.MINOR.PATCH`. Returns `None` for anything else. The fuzz
 /// target proves the parse/format round-trip panics on no input.
 #[inline]
-#[must_use]
+#[must_use = "dropping it loses the three numbers, and whether the marker parsed at all"]
 pub fn parse_version_marker(marker: &str) -> Option<(u32, u32, u32)> {
     let rest = marker.strip_prefix('v')?;
     let mut parts = rest.split('.');
@@ -73,7 +73,7 @@ pub fn parse_version_marker(marker: &str) -> Option<(u32, u32, u32)> {
 /// Stack probe, layer 1: a value with a test, so the gate's mutation
 /// job has a mutant on the lines this layer adds.
 #[inline]
-#[must_use]
+#[must_use = "the call only returns the value; it has no other effect"]
 pub const fn stack_probe_1() -> u32 {
     11
 }
@@ -81,7 +81,7 @@ pub const fn stack_probe_1() -> u32 {
 /// Stack probe, layer 2: a value with a test, so the gate's mutation
 /// job has a mutant on the lines this layer adds.
 #[inline]
-#[must_use]
+#[must_use = "the call only returns the value; it has no other effect"]
 pub const fn stack_probe_2() -> u32 {
     12
 }
@@ -89,7 +89,7 @@ pub const fn stack_probe_2() -> u32 {
 /// Stack probe, layer 3: a value with a test, so the gate's mutation
 /// job has a mutant on the lines this layer adds.
 #[inline]
-#[must_use]
+#[must_use = "the call only returns the value; it has no other effect"]
 pub const fn stack_probe_3() -> u32 {
     13
 }
@@ -97,7 +97,7 @@ pub const fn stack_probe_3() -> u32 {
 /// Stack probe, layer 4: a value with a test, so the gate's mutation
 /// job has a mutant on the lines this layer adds.
 #[inline]
-#[must_use]
+#[must_use = "the call only returns the value; it has no other effect"]
 pub const fn stack_probe_4() -> u32 {
     14
 }
