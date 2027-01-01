@@ -2,7 +2,7 @@
 # the canon commit this repository's gate stub pins, as mise.toml's include
 # is (#3460).
 include = [
-  "git::https://github.com/monumental-archive/.github.git//mise/include/rust.toml?ref=9e86b7294f1d098e2cda57315eafb0eaa214a7a3", # v9.0.3
+  "git::https://github.com/monumental-archive/.github.git//mise/include/rust.toml?ref=a1104258bea19f778f3a5993d658985f63180f32", # v13.0.0
 ]
 
 # The canon writes what is above this line; what is below is this repository's.
@@ -20,8 +20,12 @@ include = [
 # library, plus the components it lists. rustup's default profile adds
 # rust-docs, the offline HTML manual, which no task reads and every gate
 # row unpacked from the tool cache (.github#2982).
+#
+# The stable pin names the wasm target, which wasm-pack compiles lab-wasm
+# for. Where it is absent, wasm-pack has rustup download it, in the
+# no-install mode of `wasm:pack` too.
 rust = [
-  { version = "1.101.0", profile = "minimal", components = "clippy,rustfmt,llvm-tools" },
+  { version = "1.101.0", profile = "minimal", components = "clippy,rustfmt,llvm-tools", targets = "wasm32-unknown-unknown" },
   # rust-src is not optional on the nightly: audit:fuzz runs `--careful`,
   # which implies -Zbuild-std, which rebuilds the standard library from
   # source and fails without it. llvm-tools is for
@@ -39,7 +43,16 @@ rust = [
 ]
 # Build input of the rust build classes: auditable binaries (.dep-v0).
 "github:rust-secure-code/cargo-auditable" = "v0.7.8"
-# Build inputs of the wasm-npm class: wasm-pack compiles lab-wasm with the
-# toolchain above, and node's npm packs and publishes what it writes.
+# Build inputs of the wasm-npm class: wasm-pack, which compiles lab-wasm
+# with the toolchain above, and the two programs it starts, which it would
+# otherwise download. The wasm-bindgen tool is at the version Cargo.lock
+# holds for the crate, which crates/lab-wasm pins exactly: move the two
+# together, never one alone. binaryen's release holds wasm-opt; its tags
+# carry the `version_` prefix, which Renovate reads only through `github:`
+# with `version_prefix`.
 "aqua:rustwasm/wasm-pack" = "0.15.2"
+"github:wasm-bindgen/wasm-bindgen" = "0.2.131"
+"github:WebAssembly/binaryen" = { version = "134.a", version_prefix = "version_" }
+# Build input of the wasm-npm class, which packs and publishes with npm,
+# and what runs its smoke file, in the release and in `test:wasm`.
 node = "26.15.1"

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #MISE description="The fixture crates must build and pass — they are what the shared workflows execute against"
-#MISE depends=["test:doc"]
+#MISE depends=["test:doc", "test:wasm"]
 #MISE mise_env="rust"
 set -euo pipefail
 mise run belt -- measured cargo nextest run --workspace --locked --exclude lab-pg
