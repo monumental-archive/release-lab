@@ -24,7 +24,7 @@ concurrency:
 jobs:
   latest:
     if: ${{ github.ref_type == 'branch' }}
-    uses: monumental-archive/.github/.github/workflows/repro-latest.yml@0a10c0e163f46725c8a5361167024da9f8c59dda # v9.0.1
+    uses: monumental-archive/.github/.github/workflows/repro-latest.yml@9e86b7294f1d098e2cda57315eafb0eaa214a7a3 # v9.0.3
     permissions:
       contents: read # read the latest release
       actions: write # start this workflow at the release's tag
@@ -33,7 +33,7 @@ jobs:
 
   repro-extension:
     if: ${{ github.ref_type == 'tag' }}
-    uses: monumental-archive/.github/.github/workflows/repro-check.yml@0a10c0e163f46725c8a5361167024da9f8c59dda # v9.0.1
+    uses: monumental-archive/.github/.github/workflows/repro-check.yml@9e86b7294f1d098e2cda57315eafb0eaa214a7a3 # v9.0.3
     with:
       class: pgrx-extension
       extension-crate-dir: crates/lab-pg
@@ -45,7 +45,7 @@ jobs:
 
   repro:
     if: ${{ github.ref_type == 'tag' }}
-    uses: monumental-archive/.github/.github/workflows/repro-check.yml@0a10c0e163f46725c8a5361167024da9f8c59dda # v9.0.1
+    uses: monumental-archive/.github/.github/workflows/repro-check.yml@9e86b7294f1d098e2cda57315eafb0eaa214a7a3 # v9.0.3
     with:
       class: rust-binary
     permissions:
